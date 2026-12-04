@@ -230,7 +230,7 @@ footer small{display:block;margin-top:30px;opacity:.6;text-align:center}
 <div class="head"><div><h2>Book an appointment</h2><p>Pick a branch, a date and a time. Your slot is held once the 50% reservation is paid.</p></div></div>
 <div class="policy"><b>Reservation policy.</b> A 50% downpayment is required to confirm your appointment. It is non-refundable, even if you cancel or do not show up. The balance is paid on the day of your service.</div>
 <div class="bk">
-<div class="panel"><div class="cal-h"><button id="pv" aria-label="Previous month">‹</button><h3 id="mt"></h3><button id="nx" aria-label="Next month">›</button></div><div class="cal" id="cal"></div><p class="err" id="dErr"></p></div>
+<div class="panel"><div class="cal-h"><button id="pv" aria-label="Previous month">‹</button><h3 id="mt"></h3><button id="nx" aria-label="Next month">›</button></div><div class="cal" id="cal"></div><p class="err" id="dErr"></p><p class="hint">Greyed dates are past, full, closed, or already booked at another location. Choose your branch first.</p></div>
 <form class="panel" id="f" novalidate>
 <label for="nm">Full name</label><input type="text" id="nm" autocomplete="name">
 <label for="ph">Mobile number</label><input type="tel" id="ph" autocomplete="tel" placeholder="09XX XXX XXXX">
@@ -268,9 +268,15 @@ footer small{display:block;margin-top:30px;opacity:.6;text-align:center}
 
 <a class="fab msgl">Call us</a>
 <script>
-const CFG={phone:'09267702742',gcash:'09267702742',gcashName:'Ra****n A*',sheetsUrl:'https://script.google.com/macros/s/AKfycby49uS5BJxiGRtL0hjhY_Up34VBf7E5baObeu3vsnspvVF0wB_qooXyz-g6f9Gg5qU/exec'};
+const CFG={phone:'09267702742',gcash:'09267702742',gcashName:'Ra****n A*',sheetsUrl:'https://script.google.com/macros/s/AKfycbzTnSyED2ltsqnOEFgRTJRUyvqvpJgdnU41ZP0ddqflblncVP7K4mMsE8OyTDAA9hMn/exec'};
 const $=i=>document.getElementById(i);
 let cur=new Date();cur.setDate(1);let pick=null;
+let avail={days:{},off:[]};
+const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function blocked(dt){const k=key(dt);if(avail.off.includes(k))return 'closed';const d=avail.days[k];if(!d)return '';
+if(d.loc==='Home'||d.n>=3)return 'full';const b=$('br').value;if(!b)return '';
+const w=b.startsWith('Home')?'Home':b.startsWith('Tala')?'Talakag':'Cagayan';
+if(w==='Home')return d.n>0?'taken':'';return d.loc&&d.loc!==w?'other':''}
 const today=new Date();today.setHours(0,0,0,0);
 function draw(){const c=$('cal');c.innerHTML='';
 $('mt').textContent=cur.toLocaleString('en',{month:'long',year:'numeric'});
@@ -278,26 +284,29 @@ $('mt').textContent=cur.toLocaleString('en',{month:'long',year:'numeric'});
 for(let i=0;i<cur.getDay();i++)c.append(document.createElement('div'));
 const n=new Date(cur.getFullYear(),cur.getMonth()+1,0).getDate();
 for(let d=1;d<=n;d++){const dt=new Date(cur.getFullYear(),cur.getMonth(),d);const b=document.createElement('button');
-b.type='button';b.textContent=d;b.disabled=dt<today;
+b.type='button';b.textContent=d;b.disabled=dt<today||!!blocked(dt);
 if(pick&&+pick==+dt)b.className='sel';
 b.onclick=()=>{pick=dt;$('dErr').textContent='';draw()};c.append(b)}}
 $('pv').onclick=()=>{cur.setMonth(cur.getMonth()-1);draw()};
 $('nx').onclick=()=>{cur.setMonth(cur.getMonth()+1);draw()};draw();
-$('br').onchange=e=>{$('adr').hidden=!e.target.value.startsWith('Home')};
+$('br').onchange=e=>{$('adr').hidden=!e.target.value.startsWith('Home');if(pick&&blocked(pick)){pick=null;$('dErr').textContent='That date is not available for this branch. Please pick another date.'}draw()};
 function sendSheet(){if(!CFG.sheetsUrl||!window.booking)return Promise.reject();const p=new URLSearchParams(window.booking);p.append('Submitted',new Date().toISOString());const c=new AbortController();const t=setTimeout(()=>c.abort(),20000);return fetch(CFG.sheetsUrl,{method:'POST',mode:'no-cors',body:p,signal:c.signal}).finally(()=>clearTimeout(t))}
+if(CFG.sheetsUrl){window.__av=o=>{if(o&&o.days){avail=o;if(!avail.off)avail.off=[];if(pick&&blocked(pick))pick=null;draw()}};
+const sc=document.createElement('script');sc.src=CFG.sheetsUrl+'?action=availability&callback=__av&t='+Date.now();document.head.append(sc)}
 let msg='';
 $('f').onsubmit=e=>{e.preventDefault();
 const v=k=>$(k).value.trim();const home=v('br').startsWith('Home');
 const miss=[];if(!pick)miss.push('a date');if(!v('nm'))miss.push('your name');if(!v('ph'))miss.push('your mobile number');
 if(!v('br'))miss.push('a branch');if(home&&!v('ad'))miss.push('your home address');if(!v('sv'))miss.push('a service');if(!v('ln'))miss.push('hair length');if(!v('tm'))miss.push('a time');
 if(miss.length){$('err').textContent='Please add '+miss.join(', ')+'.';return}
+if(blocked(pick)){$('err').textContent='That date is no longer available for this branch. Please pick another date.';return}
 $('err').textContent='';
 const ds=pick.toLocaleDateString('en',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
 const L=[['Name',v('nm')],['Mobile',v('ph')],['Branch',v('br')]];if(home)L.push(['Address',v('ad')]);
 L.push(['Service',v('sv')],['Hair length',v('ln')],['Date',ds],['Time',fmt(v('tm'))]);
 $('sum').innerHTML=L.map(x=>'<div><b>'+x[0]+':</b> '+x[1].replace(/</g,'&lt;')+'</div>').join('');
 msg="Hi Lyn's Hairtouch! I'd like to book an appointment.\n"+L.map(x=>x[0]+': '+x[1]).join('\n')+"\nI understand the 50% non-refundable reservation policy.";
-window.booking=Object.fromEntries(L);$('ok').checked=false;$('go').disabled=true;$('m1').classList.add('on')};
+window.booking=Object.fromEntries(L);window.booking.DateKey=key(pick);$('ok').checked=false;$('go').disabled=true;$('m1').classList.add('on')};
 $('ok').onchange=e=>$('go').disabled=!e.target.checked;
 $('bk').onclick=()=>$('m1').classList.remove('on');
 $('go').onclick=()=>{$('m1').classList.remove('on');
