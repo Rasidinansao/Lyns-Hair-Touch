@@ -401,12 +401,13 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 <div><h3>Talakag, Bukidnon</h3>San Antonio, Purok 2<br>Hours: add opening hours</div>
 <div><h3>Cagayan de Oro</h3>Gumamela Ext., Carmen<br>Hours: add opening hours</div>
 <div><h3>Home service</h3>Available in both areas.<br>Call or book online to arrange.</div></div>
-<small>© Lyn’s Hairtouch & Make up</small></div></footer>
+<small>© Lyn’s Hairtouch & Make up <a id="ownr" href="#" hidden style="margin-left:10px;opacity:.6;font-size:12px">Owner login</a></small></div></footer>
 
 <div class="bbar" id="bbar" role="navigation" aria-label="Quick actions"><a class="b1" href="#book"><svg class="bi" aria-hidden="true"><use href="#i-book"/></svg> Book now</a><a class="msgl"><svg class="bi" aria-hidden="true"><use href="#i-phone"/></svg> Call</a><a href="https://m.me/ferlinalyn.raagasansao" target="_blank" rel="noopener"><svg class="bi" aria-hidden="true"><use href="#i-msg"/></svg> Messenger</a></div><div class="dov" id="dov"></div><aside class="drawer" id="drawer" aria-label="Menu"><button class="dx" id="dx" aria-label="Close menu"><svg class="bi" aria-hidden="true"><use href="#i-x"/></svg></button><a href="#services">Services</a><a href="#ba">Before &amp; after</a><a href="#gallery">Previous work</a><a href="#about">Meet Lyn</a><a href="#faq">Questions</a><a href="#find">Find us</a><a class="btn big" href="#book">Book now</a><a class="btn alt msgl"><svg class="bi" aria-hidden="true"><use href="#i-phone"/></svg> Call us</a><a class="btn alt" href="https://m.me/ferlinalyn.raagasansao" target="_blank" rel="noopener"><svg class="bi" aria-hidden="true"><use href="#i-msg"/></svg> Messenger</a></aside><div class="toasts" id="toasts" aria-live="polite"></div><a class="fab" href="#book" id="fab">Book now</a>
 <script>
-const CFG={phone:'09267702742',gcash:'09267702742',gcashName:'Ra****n A*',sheetsUrl:'https://script.google.com/macros/s/AKfycbzE_LPsYtppE2_ce3NHLWMNG_5fr_k2-QPi7jBsEkciktDMkgLAP5gxstLPa91n3h-O/exec'};
+const CFG={dashUrl:'',phone:'09267702742',gcash:'09267702742',gcashName:'Ra****n A*',sheetsUrl:'https://script.google.com/macros/s/AKfycbyzmu4XjSDW2ZFvCVU_st208B2esO7nIOyOHFXqgUVgaauWU7njvmhSpNU_5gTpmagg/exec'};
 const $=i=>document.getElementById(i);
+if(CFG.dashUrl){const o=$('ownr');if(o){o.href=CFG.dashUrl;o.hidden=false}}
 let cur=new Date();cur.setDate(1);let pick=null;
 let avail={days:{},off:[]},avLoaded=false;
 const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
