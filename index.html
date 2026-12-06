@@ -340,13 +340,14 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 <div class="head"><div><h2>Book an appointment</h2><p>Pick a branch, a date and a time. Your slot is held once the 50% reservation is paid.</p></div></div>
 <div class="policy"><b>Reservation policy.</b> A 50% downpayment is required to confirm your appointment. It is non-refundable, even if you cancel or do not show up. The balance is paid on the day of your service.</div>
 <div class="bk">
-<div class="panel"><p class="stp"><b>1</b> Pick your date</p><div class="cal-h"><button id="pv" aria-label="Previous month">‹</button><h3 id="mt"></h3><button id="nx" aria-label="Next month">›</button></div><div class="cal" id="cal"></div><p class="err" id="dErr"></p><p class="hint">Greyed dates are past, full, closed, or already booked at another location. Choose your branch first.</p></div>
+<div class="panel"><p class="stp"><b>1</b> Pick your date</p><div class="cal-h"><button id="pv" aria-label="Previous month">‹</button><h3 id="mt"></h3><button id="nx" aria-label="Next month">›</button></div><div class="cal" id="cal"></div><p class="err" id="dErr"></p><p class="dnote" id="dNote" hidden aria-live="polite"></p><p class="legend"><span class="lg"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="5.5" cy="5" r="2.3"/><circle cx="11" cy="5.6" r="1.9"/><path d="M1 13c0-2.600 2-4.200 4.500-4.200S10 10.400 10 13zM9.800 13c.1-1.900 1.300-3.200 3.100-3.200 1.200 0 2.100.9 2.100 3.200z"/></svg> 2/3</span> means other clients are already booked at your branch that day (2 of 3 spots taken). You can book the same day or bring a companion. Choose your branch first to see these. A small rose dot on a date, before you choose a branch, means some clients are already booked that day.</p><p class="hint">Greyed dates are past, full, closed, or already booked at another location. Choose your branch first.</p></div>
 <form class="panel" id="f" novalidate><p class="stp"><b>2</b> Your details</p><div class="prog"><i id="pg"></i></div><p class="hint" id="pgt"></p><p class="hint" id="wb" hidden>Welcome back! We filled in your details from last time.</p>
 <label for="nm">Full name</label><input type="text" id="nm" autocomplete="name">
 <label for="ph">Mobile number</label><input type="tel" id="ph" autocomplete="tel" placeholder="09XX XXX XXXX">
 <label for="br">Branch</label><select id="br"><option value="">Choose a branch</option><option>Talakag, Bukidnon (San Antonio, Purok 2)</option><option>Cagayan de Oro (Gumamela Ext., Carmen)</option><option>Home service (we come to you)</option></select>
 <div id="adr" hidden><label for="ad">Home address</label><input type="text" id="ad" placeholder="Barangay, street, landmark"></div>
 <label for="sv">Service</label><select id="sv"><option value="">Choose a service</option><option>Rebond</option><option>Rebond + Color</option><option>Brazilian treatment</option><option>Hair color</option><option>Haircut</option></select>
+<div id="aow"><label>Add-ons <span class="aoh">optional, pick a service first</span></label><div class="ao" id="ao"><label class="aoc"><input type="checkbox" value="Brazilian treatment"><span><b>Brazilian treatment</b><i>+₱500</i></span></label><label class="aoc"><input type="checkbox" value="Hair color"><span><b>Hair color</b><i>+₱500</i></span></label><label class="aoc"><input type="checkbox" value="Haircut"><span><b>Haircut</b><i>+₱70</i></span></label></div><p class="hint" id="aoh2">Hair color price may depend on the shade. Lyn confirms your total.</p></div>
 <div id="lnw"><label for="ln">Hair length</label><select id="ln"><option value="">Choose length</option><option>Short</option><option>Shoulder</option><option>Under arm</option><option>Mid-back</option><option>Waist or longer</option></select>
 <label for="ht">Hair type</label><select id="ht"><option value="">Choose hair type</option><option>Thin</option><option>Medium</option><option>Thick</option><option>Not sure</option></select><p class="hint">Thick or thin hair can change the price. Lyn will confirm your total.</p></div>
 <label for="tm">Preferred time</label><select id="tm"><option value="">Choose a time</option><option value="06:00">6:00 AM</option><option value="06:30">6:30 AM</option><option value="07:00">7:00 AM</option><option value="07:30">7:30 AM</option><option value="08:00">8:00 AM</option><option value="08:30">8:30 AM</option><option value="09:00">9:00 AM</option></select><div class="tch" id="tch" role="radiogroup" aria-label="Preferred time"></div><p class="hint" id="tmh">Rebond takes about 5 to 8 hours, depending on hair length and thickness. Choose a start time between 6:00 AM and 9:00 AM.</p>
@@ -368,9 +369,18 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 <p class="note" style="text-align:left">Your slot is held only after the reservation is paid.</p>
 <div class="row"><button class="btn alt" id="cl">Close</button></div></div></div>
 
-<section id="find"><div class="wrap"><div class="head"><div><h2>Find us</h2></div></div><div class="br">
-<div class="find"><h3>Talakag, Bukidnon</h3><p>San Antonio, Purok 2<br>Hours: add opening hours</p><div class="row"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=San+Antonio+Purok+2+Talakag+Bukidnon"><svg class="bi" aria-hidden="true"><use href="#i-geo"/></svg> Get directions</a><a class="btn alt msgl"><svg class="bi" aria-hidden="true"><use href="#i-phone"/></svg> Call us</a></div></div>
-<div class="find"><h3>Cagayan de Oro</h3><p>Gumamela Ext., Carmen<br>Hours: add opening hours</p><div class="row"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Gumamela+Extension+Carmen+Cagayan+de+Oro"><svg class="bi" aria-hidden="true"><use href="#i-geo"/></svg> Get directions</a><a class="btn alt msgl"><svg class="bi" aria-hidden="true"><use href="#i-phone"/></svg> Call us</a></div></div>
+<section id="find"><div class="wrap"><div class="head"><div><h2>Find us</h2></div></div>
+<div class="mapg">
+<article class="mapc"><span class="mtag">Branch</span><h3>Talakag, Bukidnon</h3>
+<p class="maddr"><svg class="bi" aria-hidden="true"><use href="#i-geo"/></svg> San Antonio, Purok 2</p>
+<div class="mframe"><iframe title="Map of our Talakag, Bukidnon branch" src="https://www.google.com/maps?q=8.2225929,124.6065842&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+<div class="row"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=8.2225929,124.6065842"><svg class="bi" aria-hidden="true"><use href="#i-geo"/></svg> Get directions</a><a class="btn alt msgl"><svg class="bi" aria-hidden="true"><use href="#i-phone"/></svg> Call us</a></div>
+<a class="mopen" target="_blank" rel="noopener" href="https://maps.app.goo.gl/yFE1hWdo3oJbv3nf8">Open in Google Maps</a></article>
+<article class="mapc"><span class="mtag">Branch</span><h3>Cagayan de Oro</h3>
+<p class="maddr"><svg class="bi" aria-hidden="true"><use href="#i-geo"/></svg> Gumamela Ext., Carmen</p>
+<div class="mframe"><iframe title="Map of our Cagayan de Oro branch" src="https://www.google.com/maps?q=8.4777962,124.6314935&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+<div class="row"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=8.4777962,124.6314935"><svg class="bi" aria-hidden="true"><use href="#i-geo"/></svg> Get directions</a><a class="btn alt msgl"><svg class="bi" aria-hidden="true"><use href="#i-phone"/></svg> Call us</a></div>
+<a class="mopen" target="_blank" rel="noopener" href="https://maps.app.goo.gl/eYuPbkX7AL3iLugBA">Open in Google Maps</a></article>
 </div><p class="msgr"><a class="btn big" href="https://m.me/ferlinalyn.raagasansao" target="_blank" rel="noopener"><svg class="bi" aria-hidden="true"><use href="#i-msg"/></svg> Chat with Lyn on Messenger</a></p></div></section>
 
 <footer><div class="wrap"><div class="br">
@@ -381,7 +391,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 
 <div class="bbar" id="bbar" role="navigation" aria-label="Quick actions"><a class="b1" href="#book"><svg class="bi" aria-hidden="true"><use href="#i-book"/></svg> Book now</a><a class="msgl"><svg class="bi" aria-hidden="true"><use href="#i-phone"/></svg> Call</a><a href="https://m.me/ferlinalyn.raagasansao" target="_blank" rel="noopener"><svg class="bi" aria-hidden="true"><use href="#i-msg"/></svg> Messenger</a></div><div class="dov" id="dov"></div><aside class="drawer" id="drawer" aria-label="Menu"><button class="dx" id="dx" aria-label="Close menu"><svg class="bi" aria-hidden="true"><use href="#i-x"/></svg></button><a href="#services">Services</a><a href="#ba">Before &amp; after</a><a href="#gallery">Previous work</a><a href="#about">Meet Lyn</a><a href="#faq">Questions</a><a href="#find">Find us</a><a class="btn big" href="#book">Book now</a><a class="btn alt msgl"><svg class="bi" aria-hidden="true"><use href="#i-phone"/></svg> Call us</a><a class="btn alt" href="https://m.me/ferlinalyn.raagasansao" target="_blank" rel="noopener"><svg class="bi" aria-hidden="true"><use href="#i-msg"/></svg> Messenger</a></aside><div class="toasts" id="toasts" aria-live="polite"></div><a class="fab" href="#book" id="fab">Book now</a>
 <script>
-const CFG={phone:'09267702742',gcash:'09267702742',gcashName:'Ra****n A*',sheetsUrl:'https://script.google.com/macros/s/AKfycbzE_LPsYtppE2_ce3NHLWMNG_5fr_k2-QPi7jBsEkciktDMkgLAP5gxstLPa91n3h-O/exec'};
+const CFG={phone:'09267702742',gcash:'09267702742',gcashName:'Ra****n A*',sheetsUrl:'https://script.google.com/macros/s/AKfycbzTnSyED2ltsqnOEFgRTJRUyvqvpJgdnU41ZP0ddqflblncVP7K4mMsE8OyTDAA9hMn/exec'};
 const $=i=>document.getElementById(i);
 let cur=new Date();cur.setDate(1);let pick=null;
 let avail={days:{},off:[]};
@@ -390,6 +400,9 @@ function blocked(dt){const k=key(dt);if(avail.off.includes(k))return 'closed';co
 if(d.loc==='Home'||d.n>=3)return 'full';const b=$('br').value;if(!b)return '';
 const w=b.startsWith('Home')?'Home':b.startsWith('Tala')?'Talakag':'Cagayan';
 if(w==='Home')return d.n>0?'taken':'';return d.loc&&d.loc!==w?'other':''}
+const MAXD=3;
+function shared(dt){const b=$('br').value;if(!b||b.startsWith('Home'))return null;const d=avail.days[key(dt)];if(!d||!d.n||d.n>=MAXD)return null;const w=b.startsWith('Tala')?'Talakag':'Cagayan de Oro';const code=b.startsWith('Tala')?'Talakag':'Cagayan';return d.loc===code?{n:d.n,w:w}:null}
+function dayNote(){const el=$('dNote');if(!el)return;const s=pick&&shared(pick),d0=pick&&!$('br').value&&avail.days[key(pick)],any=!!(d0&&d0.n);el.hidden=!(s||any);if(!s&&any)el.innerHTML='Some clients are already booked this day. Choose your branch to see how many spots are left.';if(s)el.innerHTML='<b>'+s.n+' of '+MAXD+' spots taken</b> at '+s.w+' on this day. You can book the same day, and bring a companion too.'}
 const today=new Date();today.setHours(0,0,0,0);
 function draw(){const c=$('cal');c.innerHTML='';
 $('mt').textContent=cur.toLocaleString('en',{month:'long',year:'numeric'});
@@ -398,8 +411,10 @@ for(let i=0;i<cur.getDay();i++)c.append(document.createElement('div'));
 const n=new Date(cur.getFullYear(),cur.getMonth()+1,0).getDate();
 for(let d=1;d<=n;d++){const dt=new Date(cur.getFullYear(),cur.getMonth(),d);const b=document.createElement('button');
 b.type='button';b.textContent=d;b.disabled=dt<today||!!blocked(dt);
+const sh=shared(dt);if(sh&&!b.disabled){b.classList.add('has');b.insertAdjacentHTML('beforeend','<span class="ppl" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="5.5" cy="5" r="2.3"/><circle cx="11" cy="5.6" r="1.9"/><path d="M1 13c0-2.6 2-4.2 4.5-4.2S10 10.400 10 13zM9.800 13c.1-1.900 1.300-3.200 3.100-3.200 1.200 0 2.100.9 2.100 3.200z"/></svg>'+sh.n+'/'+MAXD+'</span>');
+const left=MAXD-sh.n;b.title=sh.n+' of '+MAXD+' spots taken at '+sh.w+' that day. '+left+' left. You can book the same day.';b.setAttribute('aria-label',d+', '+b.title)}else if(!$('br').value&&!b.disabled){const d0=avail.days[key(dt)];if(d0&&d0.n){b.classList.add('dot');b.insertAdjacentHTML('beforeend','<span class="dm" aria-hidden="true"></span>');b.title='Some clients are already booked this day. Choose your branch to see spots left.'}}
 if(pick&&+pick==+dt)b.className='sel';
-b.onclick=()=>{pick=dt;$('dErr').textContent='';draw()};c.append(b)}}
+b.onclick=()=>{pick=dt;$('dErr').textContent='';draw()};c.append(b)}dayNote()}
 $('pv').onclick=()=>{cur.setMonth(cur.getMonth()-1);draw()};
 $('nx').onclick=()=>{cur.setMonth(cur.getMonth()+1);draw()};draw();
 $('br').onchange=e=>{$('adr').hidden=!e.target.value.startsWith('Home');if(pick&&blocked(pick)){pick=null;$('dErr').textContent='That date is not available for this branch. Please pick another date.'}draw()};
@@ -416,7 +431,7 @@ if(blocked(pick)){$('err').textContent='That date is no longer available for thi
 $('err').textContent='';
 const ds=pick.toLocaleDateString('en',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
 const L=[['Name',v('nm')],['Mobile',v('ph')],['Branch',v('br')]];if(home)L.push(['Address',v('ad')]);
-L.push(['Service',v('sv')],['Hair length',v('ln')||'-'],['Hair type',v('ht')||'-'],['Estimate',estText()],['Date',ds],['Time',fmt(v('tm'))]);
+L.push(['Service',v('sv')+(addons().length?' + '+addons().join(' + '):'')],['Hair length',v('ln')||'-'],['Hair type',v('ht')||'-'],['Estimate',estText()],['Date',ds],['Time',fmt(v('tm'))]);
 $('sum').innerHTML=L.map(x=>'<div><b>'+x[0]+':</b> '+x[1].replace(/</g,'&lt;')+'</div>').join('');
 msg="Hi Lyn's Hairtouch! I'd like to book an appointment.\n"+L.map(x=>x[0]+': '+x[1]).join('\n')+"\nI understand the 50% non-refundable reservation policy.";
 window.booking=Object.fromEntries(L);window.booking.DateKey=key(pick);$('ok').checked=false;$('go').disabled=true;$('m1').classList.add('on')};
@@ -481,12 +496,15 @@ show(0);const k=document.querySelector('#ba .head');})();
 
 const MSG='https://m.me/ferlinalyn.raagasansao',PR={'Short':700,'Shoulder':1000,'Under arm':1300,'Mid-back':1500,'Waist or longer':2500},FLAT={'Brazilian treatment':500,'Hair color':500,'Haircut':70};
 const money=n=>'₱'+n.toLocaleString('en'),isFlat=()=>($('sv').value in FLAT);
-function estCalc(){const sv=$('sv').value,ln=$('ln').value;if(!sv)return null;if(sv in FLAT)return{p:FLAT[sv],from:false};if(!ln)return{need:1};return{p:PR[ln]+(sv==='Rebond + Color'?FLAT['Hair color']:0),from:true}}
+function aoOff(a){const sv=$('sv').value;return a===sv||(sv==='Rebond + Color'&&a==='Hair color')}
+function addons(){return [...document.querySelectorAll('#ao input:checked')].map(i=>i.value).filter(a=>!aoOff(a))}
+function syncAO(){document.querySelectorAll('#ao input').forEach(i=>{const off=aoOff(i.value);i.disabled=off;if(off)i.checked=false;i.closest('.aoc').classList.toggle('off',off)})}
+function estCalc(){const sv=$('sv').value,ln=$('ln').value;if(!sv)return null;const ex=addons().reduce((t,a)=>t+FLAT[a],0);if(sv in FLAT)return{p:FLAT[sv]+ex,from:false,ex};if(!ln)return{need:1};return{p:PR[ln]+(sv==='Rebond + Color'?FLAT['Hair color']:0)+ex,from:true,ex}}
 function estText(){const e=estCalc();return e&&e.p?(e.from?'From ':'')+money(e.p):''}
 function prog(){const ph=$('ph').value.replace(/\s/g,'');const ok=[!!pick,!!$('nm').value.trim(),/^09\d{9}$/.test(ph),!!$('br').value,!!$('sv').value,isFlat()||(!!$('ln').value&&!!$('ht').value),!!$('tm').value],n=ok.filter(Boolean).length;
 $('pg').style.width=n/7*100+'%';$('pgt').textContent=n===7?'All set. Tap Reserve my slot.':n+' of 7 done'}
-function refresh(){$('lnw').hidden=isFlat();const e=estCalc(),b=$('est');b.hidden=!e;if(e)b.innerHTML=e.need?'<span>Choose your hair length to see your estimate.</span>':'<small>Estimated total</small><strong>'+estText()+'</strong><span>Reservation (50%): '+money(Math.ceil(e.p/2))+'</span><em>'+($('ht').value==='Thick'?'Thick hair usually costs a little more. ':'')+(e.from?'Hair thickness can change the price. ':'')+'Lyn confirms your exact total before your appointment.</em>';prog()}
-['nm','br','sv','ln','ht'].forEach(k=>$(k).addEventListener('change',refresh));$('nm').addEventListener('input',prog);$('cal').addEventListener('click',()=>setTimeout(prog));
+function refresh(){syncAO();$('lnw').hidden=isFlat();const e=estCalc(),b=$('est');b.hidden=!e;if(e)b.innerHTML=e.need?'<span>Choose your hair length to see your estimate.</span>':'<small>Estimated total</small><strong>'+estText()+'</strong>'+(e.ex?'<span>Includes add-ons: '+addons().join(', ')+' ('+money(e.ex)+')</span>':'')+'<span>Reservation (50%): '+money(Math.ceil(e.p/2))+'</span><em>'+($('ht').value==='Thick'?'Thick hair usually costs a little more. ':'')+(e.from?'Hair thickness can change the price. ':'')+'Lyn confirms your exact total before your appointment.</em>';prog()}
+['nm','br','sv','ln','ht'].forEach(k=>$(k).addEventListener('change',refresh));document.querySelectorAll('#ao input').forEach(i=>i.addEventListener('change',refresh));$('nm').addEventListener('input',prog);$('cal').addEventListener('click',()=>setTimeout(prog));
 document.querySelectorAll('[data-sv]').forEach(a=>a.addEventListener('click',()=>setTimeout(()=>{refresh();if($('sv').value)toast('Service selected: '+$('sv').value)})));
 const tch=$('tch');[...$('tm').options].filter(o=>o.value).forEach(o=>{const b=document.createElement('button');b.type='button';b.textContent=o.text;b.setAttribute('role','radio');b.onclick=()=>{$('tm').value=o.value;hint();[...tch.children].forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-checked',x===b)});prog()};tch.append(b)});$('tm').hidden=true;
 $('ph').inputMode='numeric';$('ph').addEventListener('input',e=>{const d=e.target.value.replace(/\D/g,'').slice(0,11);e.target.value=d.length<5?d:[d.slice(0,4),d.slice(4,7),d.slice(7)].filter(Boolean).join(' ');prog()});
@@ -710,5 +728,44 @@ const tgt=id==='date'?box:(document.querySelector('label[for="'+id+'"]')||$(id))
 tgt.scrollIntoView({behavior:'smooth',block:'center'});
 const b=f.querySelector('button[type=submit]');b.classList.remove('shk');void b.offsetWidth;b.classList.add('shk')});
 f.addEventListener('input',clear);f.addEventListener('change',clear);$('cal')&&$('cal').addEventListener('click',clear);
+})();</script>
+<style>
+.mapg{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:stretch}
+@media(max-width:820px){.mapg{grid-template-columns:1fr}}
+.mapc{position:relative;background:#fff;border:1px solid var(--line);border-radius:28px;padding:26px 22px 20px;box-shadow:0 18px 44px #8a2a4a1f;display:flex;flex-direction:column}
+.mapc::before{content:"";position:absolute;left:26px;right:26px;top:0;height:4px;border-radius:0 0 6px 6px;background:linear-gradient(90deg,#f3a6c0,#c9973f,#8a2a4a)}
+.mtag{align-self:flex-start;font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:#c9973f;border:1px solid #ecd9a8;background:#fffaf0;border-radius:99px;padding:4px 12px}
+.mapc h3{font-size:1.9rem;color:var(--berry);margin:10px 0 2px}
+.maddr{margin:0 0 14px;display:flex;align-items:center;gap:8px;color:#6b4a54}
+.maddr .bi{color:var(--berry);flex:none}
+.mframe{position:relative;border-radius:20px;overflow:hidden;border:5px solid #fff;box-shadow:0 0 0 1px #e8c3cb,0 12px 30px #8a2a4a2e;aspect-ratio:4/3;background:linear-gradient(135deg,#fbe9ee,#f6d3da)}
+.mframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.mapc .row{margin-top:16px}
+.mopen{align-self:center;margin-top:12px;font-size:13px;color:var(--berry);text-decoration:underline;text-underline-offset:3px}
+.ao{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:6px}
+.aoc{position:relative;display:block;margin:0;cursor:pointer}
+.aoc input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.aoc span{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px;border:1.5px solid var(--line);border-radius:16px;background:#fff;transition:.2s}
+.aoc b{font-weight:500;font-size:14px;color:var(--ink)}.aoc i{font:600 1.1rem 'Cormorant Garamond',serif;font-style:normal;color:var(--gold);white-space:nowrap}
+.aoc input:checked+span{background:var(--berry);border-color:var(--berry)}.aoc input:checked+span b,.aoc input:checked+span i{color:#fff}
+.aoc input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.aoc.off{opacity:.4;cursor:not-allowed}.aoc.off input{cursor:not-allowed}
+.aoh{font-size:12px;color:var(--gold);letter-spacing:.04em;margin-left:6px}
+.cal button{position:relative}
+.cal button.has{background:#fdeef2;box-shadow:inset 0 0 0 1.5px #e8a9b9}
+.cal button.has.sel{background:var(--berry);box-shadow:none}
+.cal .dm{position:absolute;left:50%;bottom:5px;translate:-50% 0;width:5px;height:5px;border-radius:50%;background:var(--rose)}.cal button.sel .dm{background:#fff}
+.cal .ppl{position:absolute;left:50%;bottom:3px;translate:-50% 0;display:flex;align-items:center;gap:2px;font:500 9.5px/1 Jost,sans-serif;color:var(--berry);white-space:nowrap}
+.cal .ppl svg,.legend .lg svg{width:10px;height:10px;fill:currentColor}
+.cal button.sel .ppl{color:#fff}
+@media(max-width:420px){.cal .ppl{font-size:8.5px}.cal .ppl svg{width:8px;height:8px}}
+.legend{margin:10px 0 0;font-size:13px;line-height:1.55;color:#6b4a54}
+.legend .lg{display:inline-flex;align-items:center;gap:4px;background:#fdeef2;border:1px solid #e8a9b9;color:var(--berry);border-radius:99px;padding:1px 9px;font-weight:500;font-size:12px}
+.legend .lg svg{width:12px;height:12px}
+.dnote{margin:10px 0 0;padding:10px 14px;border-radius:14px;background:#fff8e8;border:1px solid #f0dcaa;border-left:4px solid var(--gold);font-size:14px;color:var(--ink)}
+</style>
+<script>(function(){
+if(matchMedia('(prefers-reduced-motion:reduce)').matches||!window.gsap||!window.ScrollTrigger)return;
+gsap.from('.mapc',{y:60,opacity:0,duration:1,stagger:.18,ease:'power3.out',scrollTrigger:{trigger:'.mapg',start:'top 85%',once:true}});
 })();</script>
 </body></html>
